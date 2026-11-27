@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!--
+    Semplicemente.io portfolio - Copyright (C) 2026 Semplicemente.io - https://semplicemente.io/
+    Licensed under the GNU AGPL v3 with additional terms: see LICENSE and NOTICE.
+    Reuse requires a visible credit with a link to https://semplicemente.io/.
+-->
+<html lang="en" data-author="Semplicemente.io - https://semplicemente.io/">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Immediate Theme Initialization (Respects visitor device / OS preference with 0 flash) · © 2026 Semplicemente.io -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('semplicemente-theme'); } catch (e) { /* memoria del browser non disponibile */ }
+            var isDark = (saved === 'dark') || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.style.colorScheme = 'dark';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.style.colorScheme = 'light';
+            }
+        })();
+    </script>
+
+    <title>Portfolio Archive | Semplicemente.io</title>
+    <meta name="description"
+        content="Archive copy of the Semplicemente.io portfolio, kept online on GitHub Pages with the full list of its privacy-first projects. The main site is semplicemente.io.">
+    <meta name="author" content="Semplicemente.io - https://semplicemente.io/">
+    <meta name="copyright" content="© 2026 Semplicemente.io - https://semplicemente.io/ - AGPL-3.0 with attribution">
+    <link rel="author" href="https://semplicemente.io/">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{site.url}}">
+
+    <!-- Favicon · © 2026 Semplicemente.io -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+
+    <!-- Open Graph / Facebook · © 2026 Semplicemente.io -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="{{site.url}}">
+    <meta property="og:title" content="Portfolio Archive | Semplicemente.io">
+    <meta property="og:description"
+        content="Archive copy of the Semplicemente.io portfolio, with the full list of its privacy-first projects.">
+    <meta property="og:image" content="{{site.url}}images/favicon.png">
+    <meta property="og:site_name" content="Semplicemente.io Archive">
+
+    <!-- Twitter · © 2026 Semplicemente.io -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Portfolio Archive | Semplicemente.io">
+    <meta name="twitter:description"
+        content="Archive copy of the Semplicemente.io portfolio, with the full list of its privacy-first projects.">
+    <meta name="twitter:image" content="{{site.url}}images/favicon.png">
+
+    <!-- JSON-LD Structured Data Schema · © 2026 Semplicemente.io -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "{{site.url}}#page",
+      "url": "{{site.url}}",
+      "name": "Portfolio Archive | Semplicemente.io",
+      "description": "Archive copy of the Semplicemente.io portfolio, kept online on GitHub Pages.",
+      "inLanguage": "en",
+      "isBasedOn": "https://semplicemente.io/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://semplicemente.io/#person",
+        "name": "Luca",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://semplicemente.io/",
+        "sameAs": [
+          "https://github.com/Semplicementeio",
+          "{{site.url}}"
+        ]
+      }
+    }
+    </script>
+
+    <!-- Font Preload · © 2026 Semplicemente.io -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Stylesheets · © 2026 Semplicemente.io -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+
+    <main class="container-main">
+
+        <!-- Section "hero" · © 2026 Semplicemente.io -->
+
+        <section id="hero" class="animate-fade-up">
+            <div class="hero-wrapper">
+                <div class="hero-text">
+                    <h1 class="hero-heading">Hi, I'm <span class='gradient-text'>Luca</span></h1>
+                    <p class="hero-sub">A developer who puts privacy first</p>
+                    <p class="hero-desc">I build software that respects the people who use it, with free tools that are already online and have no ads or tracking.</p>
+                    <div class="hero-links">
+                        <a href="https://semplicemente.io/" target="_blank" rel="noopener noreferrer"
+                            class="project-btn project-btn-outline project-btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                </path>
+                            </svg>
+                            <span>Website</span>
+                        </a>
+                        <a href="https://blog.semplicemente.io/" target="_blank" rel="noopener noreferrer"
+                            class="project-btn project-btn-outline project-btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                            <span>Blog</span>
+                        </a>
+                        <a href="https://github.com/Semplicementeio" target="_blank" rel="noopener noreferrer"
+                            class="project-btn project-btn-outline project-btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                </path>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Section "about" · © 2026 Semplicemente.io -->
+
+        <section id="about" class="page-section">
+            <h2 class="section-title">About me</h2>
+            <div class="prose-custom">
+                <p>My name is Luca, I was born and raised in Italy and I'm a full stack developer with 15 years of experience in IT. I build websites, web platforms and tools, and I follow them from the idea until they're online.</p>
+                <p>I'm a free spirit. I like waking up in places I don't know, working wherever there's a connection and talking to people who live differently from me. When I'm not at the computer I'm almost always making something, whether it's playing, composing, drawing or painting.</p>
+                <p>I believe in freedom, privacy and a better web. That's why everything I build is free, with no ads, no tracking and no profiling, and the people who use it don't pay with their data.</p>
+                <p>The projects below are the part of me I care about most. Each one was born from a problem I wanted to solve, for myself and for whoever needed it, and I built them alone, from the idea to the last line of code. This page exists to keep them, so that if one day my site is no longer there, what I created will still be here.</p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Section "projects" · © 2026 Semplicemente.io -->
+
+        <section id="projects" class="page-section">
+            <h2 class="section-heading">My Projects</h2>
+
+            <!-- Filter Buttons · © 2026 Semplicemente.io -->
+            <div class="filter-container">
+                <button type="button" class="filter-btn active" data-category="best">Best</button>
+                <button type="button" class="filter-btn" data-category="webapps">Web Apps</button>
+                <button type="button" class="filter-btn" data-category="games">Games</button>
+                <button type="button" class="filter-btn" data-category="ai">AI</button>
+                <button type="button" class="filter-btn" data-category="devtools">Dev Tools</button>
+                <button type="button" class="filter-btn" data-category="opensource">Open Source</button>
+                <button type="button" class="filter-btn" data-category="all">All</button>
+            </div>
+
+            <!-- Projects Grid · © 2026 Semplicemente.io -->
+            <div class="projects-grid">
+                <!-- PROJECTS:START --><!-- PROJECTS:END -->
+
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Section "contact" · © 2026 Semplicemente.io -->
+
+        <section id="contact" class="page-section contact-section">
+            <div class="contact-inner">
+                <h2 class="section-heading">Contact Me</h2>
+                <p class="contact-subtitle">The most direct way to contact me</p>
+                <div class="contact-action">
+                    <a href="mailto:luca@semplicemente.io" data-copy-email="luca@semplicemente.io" class="project-btn project-btn-outline contact-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>luca@semplicemente.io</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Footer Note · © 2026 Semplicemente.io -->
+        <footer class="site-footer">
+            <p class="site-footer-text">
+                <span>Developed with 💜 by</span> <a href="https://semplicemente.io/" class="footer-link" target="_blank" rel="noopener noreferrer">Semplicemente.io</a>
+                <span>-</span>
+                <a href="https://semplicemente.io/privacy.html" target="_blank" rel="noopener noreferrer"
+                    class="footer-link">Privacy policy</a>
+                <span>-</span>
+                <!-- UPDATED:START --><!-- UPDATED:END -->
+            </p>
+        </footer>
+
+    </main>
+
+    <div class="dock-wrapper">
+        <div class="dock-blur-bg"></div>
+        <nav class="dock-bar" aria-label="Menu">
+            <!-- Home · © 2026 Semplicemente.io -->
+            <a href="#hero" class="dock-item" data-tooltip="Home" aria-label="Home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+
+            <!-- About · © 2026 Semplicemente.io -->
+            <a href="#about" class="dock-item" data-tooltip="About me" aria-label="About me">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+
+            <!-- Projects · © 2026 Semplicemente.io -->
+            <a href="#projects" class="dock-item" data-tooltip="Projects" aria-label="Projects">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M3 9h18"></path>
+                    <path d="M9 21V9"></path>
+                </svg>
+            </a>
+
+            <!-- Contacts · © 2026 Semplicemente.io -->
+            <a href="#contact" class="dock-item" data-tooltip="Contact" aria-label="Contact">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                </svg>
+            </a>
+
+            <div class="dock-separator"></div>
+
+            <!-- Official site · © 2026 Semplicemente.io -->
+            <a href="https://semplicemente.io/" target="_blank" rel="noopener noreferrer" class="dock-item"
+                data-tooltip="Official site" aria-label="Official site">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path>
+                </svg>
+            </a>
+
+            <!-- GitHub · © 2026 Semplicemente.io -->
+            <a href="https://github.com/Semplicementeio" target="_blank" rel="noopener noreferrer" class="dock-item"
+                data-tooltip="GitHub" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                    </path>
+                </svg>
+            </a>
+
+            <!-- Contact / Email · © 2026 Semplicemente.io -->
+            <button type="button" class="dock-item" data-copy-email="luca@semplicemente.io" data-tooltip="Copy Email"
+                aria-label="Copy Email">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            </button>
+
+            <div class="dock-separator"></div>
+
+            <!-- Theme Toggle · © 2026 Semplicemente.io -->
+            <button type="button" id="theme-toggle" class="dock-item" data-tooltip="Toggle Theme" aria-label="Toggle Theme">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Scripts · © 2026 Semplicemente.io -->
+    <script src="script.js" defer></script>
+</body>
+
+<!-- Created, designed and developed by Semplicemente.io - https://semplicemente.io/ - © 2026 Semplicemente.io, GNU AGPL v3 + attribution (see LICENSE and NOTICE) -->
+</html>

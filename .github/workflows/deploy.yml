@@ -1,0 +1,66 @@
+# Semplicemente.io portfolio
+# Created, designed and developed by Semplicemente.io - https://semplicemente.io/
+# Copyright (C) 2026 Semplicemente.io. Licensed under the GNU AGPL v3 with additional terms (see LICENSE and NOTICE):
+# any reuse must keep a visible credit to Semplicemente.io with a link to https://semplicemente.io/.
+#
+# Una volta al giorno costruisce il sito con i testi e i progetti di https://semplicemente.io/
+# e lo pubblica su GitHub Pages. I testi non vengono mai salvati nel repository:
+# esistono solo nel sito pubblicato.
+# Se il sito principale non risponde usa i dati dell'ultima pubblicazione; se non ci sono
+# nemmeno quelli non pubblica niente e resta online la versione precedente.
+name: Pubblica il sito
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # ogni giorno alle 05:17 UTC
+  workflow_dispatch:        # avvio manuale dalla scheda Actions
+  push:
+    branches: [main]        # ripubblica quando modifichi il codice
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write    # per tenere attivo il controllo giornaliero
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Costruisci il sito con i dati di semplicemente.io
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/build.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      # GitHub sospende i controlli programmati dopo 60 giorni senza attivita' nel repository.
+      # Riattivare il workflow a ogni giro dovrebbe evitarlo; se un giorno si fermasse comunque,
+      # basta riattivarlo dalla scheda Actions. Il sito resta online in ogni caso.
+      - name: Tieni attivo il controllo giornaliero
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/enable" || echo "Riattivazione non riuscita, non e' grave."
