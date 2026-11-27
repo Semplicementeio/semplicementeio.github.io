@@ -47,6 +47,7 @@ jobs:
       - name: Costruisci il sito con i dati di semplicemente.io
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: node scripts/build.mjs
 
       - uses: actions/upload-pages-artifact@v3

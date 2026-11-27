@@ -59,7 +59,12 @@ const SITE_URL = pagesUrl || 'https://semplicementeio.github.io/';
 async function getText(name) {
     if (fromDir) return readFile(path.join(fromDir, name), 'utf8');
     const res = await fetch(new URL(name, SOURCE), {
-        headers: { 'User-Agent': 'semplicemente-portfolio-mirror (GitHub Pages; once a day)' },
+        headers: {
+            'User-Agent': 'semplicemente-portfolio-mirror (GitHub Pages; once a day)',
+            // Chiave segreta (secret MIRROR_TOKEN su GitHub): permette a Cloudflare di riconoscere
+            // questa richiesta e di non bloccarla come se fosse un bot.
+            ...(process.env.MIRROR_TOKEN ? { 'X-Mirror-Token': process.env.MIRROR_TOKEN } : {}),
+        },
         signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
